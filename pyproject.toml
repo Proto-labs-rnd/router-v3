@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "router-v3"
+version = "0.1.0"
+description = "Semantic message router with graceful fallback and HTTP API"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "starlette>=0.37", "uvicorn>=0.30"]
+
+[project.scripts]
+router-v3 = "router_v3.cli:main"
+
+[tool.setuptools]
+packages = ["router_v3"]
