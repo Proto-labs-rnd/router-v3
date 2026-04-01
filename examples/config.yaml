@@ -1,0 +1,36 @@
+# Router V3 Configuration Example
+# Copy to config.yaml and customize
+
+# Ollama settings
+ollama_url: http://localhost:11434
+embed_model: nomic-embed-text
+timeout_seconds: 15
+
+# Routing parameters
+blend_centroid: 0.3
+blend_embedding: 0.4
+blend_keyword: 0.3
+keyword_threshold: 0.3
+max_query_length: 500
+
+# Route → Agent mapping
+route_agent_map:
+  monitoring: orion
+  security_alert: aegis
+  dev_request: tachikoma
+  ops_request: orion
+  research_query: specter
+  experiment_request: proto
+  infrastructure_health: orion
+  agent_communication: tachikoma
+
+# Custom routes (extends defaults, doesn't replace)
+# route_concepts:
+#   billing:
+#     - "invoice payment billing subscription charge"
+#     - "refund transaction receipt"
+# keyword_overrides:
+#   billing:
+#     - "invoice"
+#     - "payment"
+#     - "billing"

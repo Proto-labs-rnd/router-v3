@@ -1,11 +1,11 @@
 __pycache__/
 *.pyc
+*.pyo
 .pytest_cache/
 .cache/
 .dist/
 build/
 dist/
-
-# Auto-added by workspace cleanup
-*.pyo
 *.egg-info/
+benchmark-v3-results.json
+embeddings.json
