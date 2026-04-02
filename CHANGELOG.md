@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.3.0 (2026-04-02)
+
+### Added
+- Request metrics: count, latency percentiles (p50/p95/p99), error rate, counters
+- `GET /metrics` endpoint for metrics summary
+- `GET /ready` readiness probe (returns 503 if uninitialized)
+- Rate limiting middleware (100 req/min per IP, configurable)
+- Input sanitization: query length capped at 2000 chars, type validation on batch/route add
+- Docker Compose with health check and `labs-net` network
+- Dockerfile for containerized deployment
+- GitHub Actions CI (Python 3.11/3.12, ruff lint, pytest, benchmark)
+- Startup/shutdown lifecycle via Starlette lifespan context manager
+- 32 new tests: metrics, rate limiting, readiness, input sanitization, middleware integration, edge cases
+
+### Changed
+- API: `GET /route` now returns 429 when rate-limited
+- API: `POST /route` sanitizes query to max 2000 chars
+- API: `POST /routes` validates concept strings are non-empty
+- Batch endpoint validates each query is a string
+
 ## 0.2.0 (2026-04-01)
 
 ### Added

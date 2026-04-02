@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  router-v3:
+    build: .
+    container_name: labs-router-v3
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8905:8905"
+    environment:
+      - ROUTER_V3_OLLAMA_URL=http://host.docker.internal:11434
+      - ROUTER_V3_CACHE_FILE=/data/embeddings.json
+      - ROUTER_V3_TIMEOUT=15
+    volumes:
+      - router-cache:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8905/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - labs-net
+
+volumes:
+  router-cache:
+
+networks:
+  labs-net:
+    external: true

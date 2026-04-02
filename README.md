@@ -53,13 +53,15 @@ uvicorn router_v3.api:app --host 127.0.0.1 --port 8905
 
 | Method | Path | Description |
 |--------|------|-------------|
-| GET | `/health` | Health check |
-| POST | `/route` | Route a single query |
+| GET | `/health` | Liveness check |
+| GET | `/ready` | Readiness check (503 if uninitialized) |
+| POST | `/route` | Route a single query (rate-limited) |
 | POST | `/route/batch` | Route multiple queries (max 100) |
 | GET | `/routes` | List all routes with agent mappings |
 | POST | `/routes` | Add a new route |
 | DELETE | `/routes/{name}` | Remove a route |
 | GET | `/stats` | Routing stats |
+| GET | `/metrics` | Request metrics (count, latency p50/p95/p99, error rate) |
 
 #### Examples
 
@@ -163,9 +165,22 @@ router_v3/
   config.py      # Configuration model (YAML/JSON/env/CLI)
   core.py        # Routing engine (embeddings + keyword fallback)
   cli.py         # CLI interface
-  api.py         # HTTP API (Starlette)
+  api.py         # HTTP API (Starlette) with metrics & rate limiting
+  metrics.py     # In-memory metrics collector
   testdata.py    # Benchmark test cases
 ```
+
+## Docker
+
+```bash
+# Build and run with Docker Compose
+docker compose up -d
+
+# Check health
+curl http://localhost:8905/health
+```
+
+The container exposes port 8905 on localhost only, with a health check every 30s.
 
 **Routing pipeline:**
 1. French normalization → English equivalents
